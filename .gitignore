@@ -1,0 +1,23 @@
+# Local installations
+node_modules/
+.venv/
+.tools/
+
+# Device settings, screenshots and run history
+*.local.json
+.env
+.env.*
+!.env.example
+runtime/
+*.log
+*.tmp
+
+# Development files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

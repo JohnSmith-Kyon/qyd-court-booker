@@ -1,0 +1,18 @@
+{
+  "name": "qyd-court-booker",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-2.0-only",
+  "description": "Local Windows WeChat and Android ADB court booking tools with manual payment",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node windows/server.mjs",
+    "test": "node --test \"windows/*.test.mjs\""
+  },
+  "dependencies": {
+    "frida": "17.18.0",
+    "protobufjs": "7.5.4",
+    "tsx": "4.23.15",
+    "ws": "8.18.3"
+  }
+}

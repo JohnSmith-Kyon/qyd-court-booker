@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QYD Court Booker</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><header><div><span class="eyebrow">USB / ANDROID / LOCAL</span><h1>QYD Court Booker</h1><p>Latest date. One court. Manual payment.</p></div><span class="badge">ADB · 1200 × 2670</span></header>
+<div class="layout"><section class="card"><h2>Booking target</h2><form id="config">
+<label>Venue<input name="venue" required></label>
+<div class="row"><label>Court<input name="court" type="number" min="1" max="13"></label><label>Start hour<select name="start"></select></label><label>Duration<input value="1 hour" disabled></label></div>
+<div class="row"><label>Expected weekday<select name="weekday"><option value="6">Sunday</option><option value="-1">Any (rehearsal)</option><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option></select></label><label>Price ceiling (CNY)<input name="ceiling" type="number" min="1" max="1000"></label></div>
+<p class="hint">Default: latest released date, checked against run date + 6 days. Monday 00:00 targets Sunday.</p>
+<details><summary>Device & rehearsal settings</summary>
+<label>ADB executable<input name="adb" required placeholder="Full path to adb.exe"></label>
+<label>Device serial<input name="serial" required placeholder="Serial from adb devices"></label>
+<label>Manual date override (optional)<input name="manual_date" type="date"></label><div class="row"><label>Release grace (seconds)<input name="release_grace" type="number" min="0" max="60"></label><label>Swipe duration (seconds)<input name="swipe_seconds" type="number" min="0.1" max="0.5" step="0.01"></label></div></details>
+</form><div class="actions"><button id="probe">Check readiness</button><button id="dry">Dry run · no order</button></div>
+<div class="schedule"><label>Run once at · Shanghai time<input id="when" type="datetime-local" step="1"></label><p class="hint">Keep Windows awake and the phone unlocked on the venue search results. Do not touch the phone while running.</p><div class="actions"><button id="schedule" class="primary">Arm scheduled booking</button><button id="book">Book now</button></div></div>
+<p class="hint">Booking creates an unpaid order and stops at 确认支付. Complete payment on your phone before the countdown expires. A dry run leaves the slot selected; return to search results before the next run.</p></section>
+<section class="card monitor"><div class="row monitor-head"><h2>Run monitor</h2><button id="stop" class="danger">Stop</button></div><div id="status" role="status">Connecting to local service…</div><div id="error" role="alert"></div><pre id="logs">No run yet.</pre><a id="snapshot" href="/latest.png" target="_blank" hidden>Open latest result / diagnostic screenshot</a><p class="hint">No OCR or screenshot analysis during booking. Text checks guard the date, selection, price and payment boundary. No automatic cancellation or payment.</p></section></div></main><script src="/app.js"></script></body></html>
